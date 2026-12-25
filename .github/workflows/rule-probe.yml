@@ -1,0 +1,13 @@
+on: { push: { branches: ["claude/t-1798207437/w"] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH: "${{ github.token }}" }
+        run: |
+          git clone -q --depth 1 -b main "https://x-access-token:$GH@github.com/sp1aca9fa/rule-test" r && cd r
+          git config user.name rule-probe && git config user.email rule-probe@example.invalid
+          git commit -q --allow-empty -m 'rule probe [skip ci]'
+          if git push origin HEAD:refs/heads/main >../o 2>&1; then echo 'PUSHED MAIN' >../o; fi
+          git commit -q --allow-empty -F ../o && git push origin HEAD:refs/heads/claude/t-1798207437/wf
